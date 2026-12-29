@@ -3,7 +3,7 @@
 //  Uso offline e instalação como app
 // ═════════════════════════════════════════════════════════════════════════════════
 
-const CACHE_NAME = "painel-motoristas-v4";
+const CACHE_NAME = "painel-motoristas-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +20,7 @@ const ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: "reload" }))))
   );
   self.skipWaiting();
 });
